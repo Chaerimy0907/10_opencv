@@ -67,11 +67,18 @@ def process_img(img_path, reader):
 
 # 폴더 내 모든 이미지 처리 함수
 def process_folder(folder_path):
-    reader = easyocr.Read(['ko', 'en'], gpu=False)
+    reader = easyocr.Reader(['ko', 'en'], gpu=False)
     img_files = [f for f in os.listdir(folder_path) if f.lower().endswith(('.jpg', '.png', '.jpeg'))]
 
     for file in img_files:
         process_img(os.path.join(folder_path, file), reader)
+
+# 실행
+if __name__=='__main__':
+    # 이미지 폴더 경로
+    process_folder('../img/road_sign')
+
+
 
 # import easyocr
 # import cv2
