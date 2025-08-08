@@ -38,6 +38,23 @@ def detect_sign(text, shown_categories):
                 return category
     return None
 
+# 이미지 처리 함수
+def process_img(img_path, reader):
+    img = cv2.imread(img_path)
+    img_copy = img.copy()
+    result = reader.readtext(img)
+    shown_categories = set()
+
+    for bbox, text, conf in result:
+        if conf < 0.5:
+            continue
+
+        # 카테고리 판별
+        category = detect_sign(text, shown_categories)
+        if category:
+            print(f"{sign[category]['message']}")
+            shown_categories.add(category)
+
 # import easyocr
 # import cv2
 # import matplotlib.pyplot as plt
