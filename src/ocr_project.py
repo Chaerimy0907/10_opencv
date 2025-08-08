@@ -10,6 +10,15 @@ reader = easyocr.Reader(['ko', 'en'], gpu=False)
 img = cv2.imread(img_path)
 result = reader.readtext(img)
 
+# 분류 기준 카테고리
+sign = {
+    '정지' : '정지하세요',
+    '진입 금지' : '진입 금지 구역',
+    '주차 금지' : '주차 금지 구역',
+    '속도' : '제한 속도 확인',
+    '보행자' : '보행자 보고 구간'
+}
+
 # 신뢰도 기준
 THRESHOLD = 0.5
 
