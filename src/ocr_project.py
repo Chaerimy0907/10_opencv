@@ -1,0 +1,29 @@
+import easyocr
+import cv2
+import matplotlib.pyplot as plt
+
+# 이미지 경로
+img_path = '../img/stop.jpg'
+
+# OCR
+reader = easyocr.Reader(['ko', 'en'], gpu=False)
+img = cv2.imread(img_path)
+result = reader.readtext(img)
+
+# 신뢰도 기준
+THRESHOLD = 0.5
+
+for bbox, text, conf in result:
+    if conf >= THRESHOLD:
+        # 시각화
+        pt1 = tuple(map(bbox[0]))
+        pt2 = tuple(map(bbox[2]))
+        cv2.rectangle(img, pt1, pt2, (0, 255, 0), 2)
+        cv2.putText(img, text, (pt1[0], pt1[1]-10), cv2.FONT_HERSHEY_SIMPLEX,
+                    0.7, (0, 0, 255), 2)
+        
+# 결과 출력
+plt.figure(figsize=(10,10))
+plt.imshow(cv2.cvtColor(img, cv2.COLOR_BGR2RGB))
+plt.axis('off')
+plt.show()
