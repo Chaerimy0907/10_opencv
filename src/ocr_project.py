@@ -11,7 +11,7 @@ reader = easyocr.Reader(['ko', 'en'], gpu=False)
 #img = cv2.imread(img_path)
 #result = reader.readtext(imgs)
 
-# 분류 기준 카테고리
+# 분류 기준 카테고리별 키워드 및 메세지
 sign = {
     '정지': {
         'keywords': ['정지', 'STOP'],
@@ -37,25 +37,35 @@ sign = {
 
 # 신뢰도 기준
 THRESHOLD = 0.5
+
+# 이미지 하나씩 처리
 for file in os.listdir(img_folder):
     if file.lower().endswith(('.jpg', '.png', 'jpeg')):
         img_path = os.path.join(img_folder, file)
         img = cv2.imread(img_path)
+
+        # OCR 실행
         result = reader.readtext(img)
 
+        # 이미지 출력용 복사본
+        img_copy = img.copy()
+
+        # 인식된 텍스트 처리
         for bbox, text, conf in result:
             if conf >= THRESHOLD:
                 matched = False
-                for keyword in sign:
-                    if keyword in text:
-                        print(f"{sign[keyword]} (인식 테스트 : '{text}')")
-                        matched = True
+                for category, info in sign.items():
+                    for keyword in info['keywords']:
+                        if keyword.lower() in text.lower():
+                            print(f"{info['message']} (인식 테스트 : '{text}')")
+                            matched = True
+                            break
+                    if matched:
                         break
-        
                 if not matched:
-                    continue
+                    print('분류 불가')
 
-                # 시각화
+                # 시각화용 사각형
                 pt1 = tuple(map(int, bbox[0]))
                 pt2 = tuple(map(int, bbox[2]))
                 cv2.rectangle(img, pt1, pt2, (0, 255, 0), 2)
