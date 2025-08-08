@@ -64,7 +64,14 @@ def process_img(img_path, reader):
     plt.imshow(cv2.cvtColor(img_copy, cv2.COLOR_BGR2RGB))
     plt.axis('off')
     plt.show()
-    
+
+# 폴더 내 모든 이미지 처리 함수
+def process_folder(folder_path):
+    reader = easyocr.Read(['ko', 'en'], gpu=False)
+    img_files = [f for f in os.listdir(folder_path) if f.lower().endswith(('.jpg', '.png', '.jpeg'))]
+
+    for file in img_files:
+        process_img(os.path.join(folder_path, file), reader)
 
 # import easyocr
 # import cv2
