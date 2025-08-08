@@ -55,6 +55,17 @@ def process_img(img_path, reader):
             print(f"{sign[category]['message']}")
             shown_categories.add(category)
 
+        pt1 = tuple(map(int, bbox[0]))
+        pt2 = tuple(map(int, bbox[2]))
+        cv2.rectangle(img_copy, pt1, pt2, (0, 255, 0), 2)
+
+    # 이미지 시각화
+    plt.figure(figsize=(8, 8))
+    plt.imshow(cv2.cvtColor(img_copy, cv2.COLOR_BGR2RGB))
+    plt.axis('off')
+    plt.show()
+    
+
 # import easyocr
 # import cv2
 # import matplotlib.pyplot as plt
